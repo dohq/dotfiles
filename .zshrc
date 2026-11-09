@@ -91,8 +91,14 @@ function _kube_ps1_async_done() {
   zle && zle reset-prompt
 }
 async_init
-async_start_worker kube_ps1 -n
-async_register_callback kube_ps1 _kube_ps1_async_done
+# worker が hup 等で落ちると zsh-async 側がコールバックごと解除するので、precmd のたびに生存確認して張り直す
+function _kube_ps1_async_ensure() {
+  zpty -t kube_ps1 &>/dev/null && return
+  async_stop_worker kube_ps1 &>/dev/null
+  async_start_worker kube_ps1 -n
+  async_register_callback kube_ps1 _kube_ps1_async_done
+}
+_kube_ps1_async_ensure
 # }}}
 # Enterを押した時にRPROMPTを一時的に空にする
 function _clear-rprompt-preexec() {
@@ -108,6 +114,7 @@ bindkey '^M' _clear-rprompt-preexec
 # コマンド終了後（次のプロンプト表示前）にRPROMPTを再設定
 function precmd() {
   RPROMPT='$(kube_ps1)$(gitprompt)'
+  _kube_ps1_async_ensure
   async_job kube_ps1 _kube_ps1_async_update "$KUBECONFIG"
 }
 
