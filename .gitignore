@@ -44,3 +44,8 @@ zsdoc/data
 !/tests/_output/.gitkeep
 
 # End of https://www.toptal.com/developers/gitignore/api/zsh
+
+# Claude Code のローカル設定と worktree
+.claude/
+# highlight コマンドの生成物
+highlight.css
