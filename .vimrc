@@ -433,10 +433,15 @@ endif
 " }}}
 " vsnip {{{
 let g:vsnip_snippet_dir = expand('$HOME/dotfiles/vsnip')
-imap <expr> <C-k> vsnip#available(1)  ? '<Plug>(vsnip-expand-or-jump)' : '<C-k>'
-smap <expr> <C-k> vsnip#available(1)  ? '<Plug>(vsnip-expand-or-jump)' : '<C-k>'
-imap <expr> <C-h> vsnip#jumpable(-1)  ? '<Plug>(vsnip-jump-prev)'      : '<C-h>'
-smap <expr> <C-h> vsnip#jumpable(-1)  ? '<Plug>(vsnip-jump-prev)'      : '<C-h>'
+" vsnip は filetype 自身のスニペットを必ず読み込み、g:vsnip_filetypes では除外できないため、マップ側で止める
+let s:vsnip_disabled_filetypes = ['terraform', 'terraform-vars']
+function! s:vsnip_enabled() abort
+  return index(s:vsnip_disabled_filetypes, &filetype) < 0
+endfunction
+imap <expr> <C-k> <SID>vsnip_enabled() && vsnip#available(1) ? '<Plug>(vsnip-expand-or-jump)' : '<C-k>'
+smap <expr> <C-k> <SID>vsnip_enabled() && vsnip#available(1) ? '<Plug>(vsnip-expand-or-jump)' : '<C-k>'
+imap <expr> <C-h> <SID>vsnip_enabled() && vsnip#jumpable(-1) ? '<Plug>(vsnip-jump-prev)'      : '<C-h>'
+smap <expr> <C-h> <SID>vsnip_enabled() && vsnip#jumpable(-1) ? '<Plug>(vsnip-jump-prev)'      : '<C-h>'
 " }}}
 " codeium {{{
 let g:codeium_no_map_tab = 1
