@@ -54,16 +54,15 @@ zinit wait lucid light-mode for \
   popstas/zsh-command-time \
   sobolevn/wakatime-zsh-plugin \
   olets/zsh-abbr \
+  marlonrichert/zsh-hist \
   atload'!_zsh_autosuggest_start' \
     zsh-users/zsh-autosuggestions \
   atpull'zinit creinstall -q "$PWD"' blockf \
     zsh-users/zsh-completions \
-  from'gh-r' as'program' pick'zsh-patina-*/zsh-patina' atload'eval "$(zsh-patina activate)"' \
-    michel-kraemer/zsh-patina
-  # as'command' sbin'kubectx' id-as'kubectx' \
-  #   ahmetb/kubectx \
-  # as'command' sbin'kubens' id-as'kubens' \
-  #   ahmetb/kubectx
+  as'command' sbin'kubectx' id-as'kubectx' \
+    ahmetb/kubectx \
+  as'command' sbin'kubens' id-as'kubens' \
+    ahmetb/kubectx
 
 # completion (compinit はここで一度だけ。.zshrc では呼ばない)
 zinit wait lucid for \
