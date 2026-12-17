@@ -1,0 +1,7 @@
+# gruvbox dark。ai-usagebar は Omarchy のテーマファイルしか読まないため、その場所にリンクして使う。
+accent = "#fe8019"
+foreground = "#ebdbb2"
+background = "#282828"
+red = "#fb4934"
+green = "#b8bb26"
+yellow = "#fabd2f"

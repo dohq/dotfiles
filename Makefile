@@ -14,6 +14,8 @@ init: ## init dotfiles
 	ln -vs ${PWD}/.zshrc ${HOME}/.zshrc
 	ln -vs ${PWD}/config/rofi/config ${HOME}/.config/rofi/config
 	ln -vs ${PWD}/config/dunst/dunstrc ${HOME}/.config/dunst/dunstrc
+	mkdir -p ${HOME}/.local/state/omarchy/current/theme
+	ln -vsfn ${PWD}/config/ai-usagebar/colors.toml ${HOME}/.local/state/omarchy/current/theme/colors.toml
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \

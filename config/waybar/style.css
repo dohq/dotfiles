@@ -2,95 +2,72 @@
     border: none;
     border-radius: 0;
     min-height: 0;
-    font-family: "Moralerspace Krypton";
+    font-family: "Moralerspace Krypton", "Font Awesome 7 Free";
     font-weight: bold;
-    font-size: 14px;
+    font-size: 13px;
     padding: 0;
 }
 
 window#waybar {
-    background: #101010;
-    border-bottom: 2px solid #4b4239;
+    background: #282828;
+    color: #ebdbb2;
 }
 
 tooltip {
-    background-color: #101010;
-    border: 2px solid #766451;
+    background-color: #282828;
+    border: 1px solid #504945;
 }
 
-#clock,
-#idle_inhibitor,
-#tray,
+#workspaces,
+#custom-aibar,
+#custom-require_reboot,
+#custom-pacman,
+#pulseaudio,
+#network,
+#temperature,
+#disk,
 #cpu,
 #memory,
-#temperature,
-#network,
-#pulseaudio {
-    margin: 6px 6px 6px 0px;
-    padding: 2px 8px;
+#tray,
+#clock {
+    background-color: #3c3836;
+    color: #ebdbb2;
+    border-radius: 4px;
+    margin: 3px 4px 3px 0;
+    padding: 0 8px;
 }
 
 #workspaces {
-    background-color: #322d28;
-    margin: 6px 0px 6px 6px;
-    border: 2px solid #625343;
+    margin-left: 4px;
+    padding: 0;
 }
 
 #workspaces button {
     all: initial;
     min-width: 0;
-    box-shadow: inset 0 -3px transparent;
-    padding: 2px 4px;
-    color: #917a53;
+    padding: 0 8px;
+    color: #928374;
+    font: inherit;
 }
 
 #workspaces button.active {
-    color: #ddc7a1;
+    color: #fe8019;
 }
 
 #workspaces button.urgent {
-    background-color: #e78a4e;
+    background-color: #fb4934;
     color: #1d2021;
-}
-
-#clock {
-    color: #d4be98;
-}
-
-#temperature {
-    background-color: #a9b665;
-    border: 2px solid #c7ab7a;
-    color: #6c782e;
-}
-
-#tray,
-#cpu,
-#disk,
-#memory,
-#network,
-#idle_inhibitor,
-#custom-pacman,
-#custom-require_reboot,
-#custome-power,
-#pulseaudio {
-    background-color: #c9af82;
-    border: 2px solid #917a53;
-    color: #1d2021;
-    margin: 6px 6px 6px 0px;
 }
 
 #custom-pacman.pending-updates,
+#custom-require_reboot,
+#temperature.critical,
 #cpu.critical,
 #memory.critical {
-    background-color: #c9af82;
-    border: 2px solid #917a53;
-    color: #c14a4a;
+    color: #fb4934;
 }
 
-#temperature.warning,
-#temperature.critical,
-#temperature.urgent {
-    background-color: #c9af82;
-    border: 2px solid #917a53;
-    color: #ae6330;
+/* Moralerspace は罫線の幅が英数字の 1.67 倍で ai-usagebar の枠が崩れるため、ツールチップだけ等幅を優先する */
+tooltip label {
+    font-family: "Adwaita Mono", "Moralerspace Krypton";
 }

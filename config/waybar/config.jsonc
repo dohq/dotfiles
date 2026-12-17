@@ -3,13 +3,14 @@
     "position": "top",
     "mode": "dock",
     "exclusive": true,
-    "height": 40,
+    "height": 28,
     "reload_style_on_change": true,
     "modules-left": [
         "hyprland/workspaces"
     ],
     "modules-center": [],
     "modules-right": [
+        "custom/aibar",
         "custom/require_reboot",
         "pulseaudio",
         "network",
@@ -22,60 +23,62 @@
         "clock"
     ],
     "tray": {
-        "spacing": 5
+        "spacing": 6,
+        "icon-size": 16
     },
     "clock": {
-        "format": "{:%A %Y-%m-%d %H:%M}",
+        "locale": "ja_JP.UTF-8",
+        "format": "<span color='#fe8019'></span> {:L%Y/%m/%d (%a) %H:%M}",
         "tooltip-format": "<tt><small>{calendar}</small></tt>",
         "calendar": {
-            "mode" : "year",
-            "mode-mon-col" : 3,
-            "weeks-pos" : "right",
-            "on-scroll" : 1,
+            "mode": "year",
+            "mode-mon-col": 3,
+            "weeks-pos": "right",
+            "on-scroll": 1,
             "format": {
                 "months": "<span color='#ffead3'><b>{}</b></span>",
                 "days": "<span color='#ecc6d9'><b>{}</b></span>",
                 "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
                 "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
                 "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
-                }
             }
+        }
     },
     "cpu": {
         "interval": 2,
-        "format": "{usage}% ",
+        "format": "<span color='#8ec07c'></span> {usage}%",
         "tooltip": false
     },
     "memory": {
-        "format": "{used:0.1f}G/{total:0.1f}G "
+        "format": "<span color='#8ec07c'></span> {used:0.1f}G/{total:0.0f}G"
     },
     "temperature": {
         "hwmon-path-abs": "/sys/module/k10temp/drivers/pci:k10temp/0000:00:18.3/hwmon",
         "input-filename": "temp1_input",
         "critical-threshold": 80,
-        "format": "{temperatureC}°C {icon}",
-        "format-icons": ["", "", ""]
+        "format": "<span color='#8ec07c'></span> {temperatureC}°C"
     },
     "network": {
-        "format-ethernet": "{ipaddr}/{cidr}",
-        "format-linked": "{ifname} (No IP)",
-        "format-disconnected": "Disconnected ⚠"
+        "format-ethernet": "<span color='#83a598'></span> {ipaddr}",
+        "format-linked": "<span color='#83a598'></span> {ifname} (No IP)",
+        "format-disconnected": "<span color='#83a598'></span> Disconnected",
+        "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
     },
     "pulseaudio": {
-        "format": "{volume}% {icon} {format_source}",
-        "format-bluetooth": "{volume}% {icon} {format_source}",
-        "format-bluetooth-muted": " {icon} {format_source}",
-        "format-muted": " {format_source}",
-        "format-source": "{volume}% ",
-        "format-source-muted": "",
+        "format": "{icon}  {volume}%  {format_source}",
+        "format-bluetooth": "<span color='#fabd2f'></span> {volume}%  {format_source}",
+        "format-bluetooth-muted": "<span color='#fabd2f'></span> {format_source}",
+        "format-muted": "<span color='#fabd2f'></span> {format_source}",
+        "format-source": "<span color='#fabd2f'></span> {volume}%",
+        "format-source-muted": "<span color='#fabd2f'></span>",
         "format-icons": {
-            "headphone": "",
-            "hands-free": "",
-            "headset": "",
-            "phone": "",
-            "portable": "",
-            "car": "",
-            "default": ["", "", ""]
+            "headphone": "<span color='#fabd2f'></span>",
+            "headset": "<span color='#fabd2f'></span>",
+            "default": [
+                "<span color='#fabd2f'></span>",
+                "<span color='#fabd2f'></span>",
+                "<span color='#fabd2f'></span>"
+            ]
         },
         "on-click": "pavucontrol"
     },
@@ -87,7 +90,7 @@
         }
     },
     "custom/power": {
-        "format" : "⏻ ",
+        "format": "⏻ ",
         "tooltip": false,
         "menu": "on-click",
         "menu-file": "$HOME/.config/waybar/power_menu.xml",
@@ -98,20 +101,30 @@
             "hibernate": "systemctl hibernate"
         }
     },
+    "custom/aibar": {
+        "exec": "ai-usagebar --icon \"<span color='#d3869b'></span>\" --format '{vendor_short} {session_pct}% · {session_reset}' --color-low '#ebdbb2' --color-mid '#ebdbb2' --color-high '#fabd2f' --color-critical '#fb4934'",
+        "return-type": "json",
+        "interval": 300,
+        "signal": 13,
+        "tooltip": true,
+        "on-click": "alacritty -e ai-usagebar-tui",
+        "on-scroll-up": "ai-usagebar --cycle-next",
+        "on-scroll-down": "ai-usagebar --cycle-prev"
+    },
     "custom/require_reboot": {
-        "format" : "{} ",
-        "exec" : "~/dotfiles/scripts/required-reboot.sh",
+        "format": "{} ",
+        "exec": "~/dotfiles/scripts/required-reboot.sh",
         "interval": 10,
         "tooltip": false
     },
     "custom/pacman": {
-      "format": "{icon} {0}",
-      "return-type": "json",
-      "format-icons": {
-        "pending-updates": "",
-        "updated": ""
-      },
-      "exec-if": "which waybar-updates",
-      "exec": "waybar-updates"
+        "format": "<span color='#b8bb26'></span> {0}",
+        "return-type": "json",
+        "exec-if": "which waybar-updates",
+        "exec": "waybar-updates"
+    },
+    "disk": {
+        "format": "<span color='#8ec07c'></span> {percentage_used}%",
+        "tooltip-format": "{path}: {used} / {total}"
     }
 }
