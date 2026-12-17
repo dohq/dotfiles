@@ -31,6 +31,7 @@ setopt print_eight_bit
 setopt no_beep
 setopt no_flow_control
 setopt interactive_comments
+setopt auto_cd
 setopt auto_pushd
 setopt pushd_ignore_dups
 setopt long_list_jobs
@@ -173,9 +174,8 @@ alias ltr='ls -lhtr'
 alias mkdir='mkdir -p'
 alias m='mkdir -p'
 alias nm="$HOME/bin/notify-me.sh"
-alias pbcopy='xclip -selection c'
-alias pbpaste='xclip -selection c -o'
-# alias pi='ping -c 3 google.com'
+alias pbcopy='wl-copy'
+alias pbpaste='wl-paste'
 alias pp='ps aux | fzf'
 alias tb='nc termbin.com 9999'
 alias tky='curl wttr.in/Tokyo'
