@@ -1,4 +1,4 @@
-.PHONY: init
+.PHONY: init install-udev
 
 init: ## init dotfiles
 	test -L ${HOME}/.tmux || rm -rf ${HOME}/.tmux
@@ -16,6 +16,11 @@ init: ## init dotfiles
 	ln -vs ${PWD}/config/dunst/dunstrc ${HOME}/.config/dunst/dunstrc
 	mkdir -p ${HOME}/.local/state/omarchy/current/theme
 	ln -vsfn ${PWD}/config/ai-usagebar/colors.toml ${HOME}/.local/state/omarchy/current/theme/colors.toml
+
+install-udev: ## install hwdb rules to /etc (requires sudo)
+	sudo ln -vsfn $(CURDIR)/config/udev/hwdb.d/71-kensington-slimblade-pro.hwdb /etc/udev/hwdb.d/71-kensington-slimblade-pro.hwdb
+	sudo systemd-hwdb update
+	sudo udevadm trigger --subsystem-match=input --action=change
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \

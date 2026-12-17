@@ -1,0 +1,11 @@
+# Kensington SlimBlade Pro Trackball (047d:80d6 / 2.4GHz レシーバ)
+#
+# 既定のボタン配置（HID Button ページの usage が scancode になる）:
+#   0x90001 左下 = BTN_LEFT    0x90002 右下 = BTN_RIGHT
+#   0x90003 左上 = BTN_MIDDLE  0x90004 右上 = BTN_SIDE
+#
+# 上段2つはミドルクリックより「戻る/進む」の方が使用頻度が高いため入れ替える。
+# ミドルクリックは失われるので、必要なら Hyprland 側の bind で補う。
+evdev:input:b0003v047Dp80D6*
+ KEYBOARD_KEY_90003=btn_side
+ KEYBOARD_KEY_90004=btn_extra
