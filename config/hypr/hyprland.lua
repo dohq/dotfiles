@@ -1,5 +1,5 @@
 -- Converted from your i3 config -> Hyprland format
--- Save as ~/.config/hypr/hyprland.conf
+-- Save as ~/.config/hypr/hyprland.lua
 
 -- ----------------
 -- Environment variables
