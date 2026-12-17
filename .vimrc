@@ -417,6 +417,19 @@ if executable('manifest-yaml-language-server')
     \ 'allowlist': ['manifest-yaml'],
     \ })
 endif
+if executable('emmylua_ls')
+  " .emmyrc.json はワークスペースルート基準で読まれるため、
+  " cwd ではなくバッファから遡って設定ファイルのある位置をルートにする
+  au User lsp_setup call lsp#register_server({
+    \ 'name': 'emmylua_ls',
+    \ 'cmd': {server_info->['emmylua_ls']},
+    \ 'allowlist': ['lua'],
+    \ 'root_uri': {server_info->lsp#utils#path_to_uri(
+    \   lsp#utils#find_nearest_parent_file_directory(
+    \     lsp#utils#get_buffer_path(),
+    \     ['.emmyrc.json', '.luarc.json', '.git/']))},
+    \ })
+endif
 " }}}
 " vsnip {{{
 let g:vsnip_snippet_dir = expand('$HOME/dotfiles/vsnip')
