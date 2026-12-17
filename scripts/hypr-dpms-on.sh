@@ -1,2 +1,3 @@
 #!/usr/bin/env sh
-/usr/sbin/hyprctl dispatch dpms on
+# Lua 設定の Hyprland では `dispatch dpms on` が構文エラーになるため hl.dsp 形式で呼ぶ。
+/usr/sbin/hyprctl dispatch 'hl.dsp.dpms({ action = "on" })'
